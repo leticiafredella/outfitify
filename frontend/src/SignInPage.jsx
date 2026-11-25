@@ -15,11 +15,15 @@ function SignInPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(false)
+  const [resendLoading, setResendLoading] = useState(false)
+  const [showResend, setShowResend] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
     setError('')
     setNotice('')
+    setShowResend(false)
 
     if (!email.trim() || !password) {
       setError('Please enter your email address and password.')
@@ -29,13 +33,21 @@ function SignInPage() {
     setLoading(true)
 
     try {
+      const normalizedEmail = email.trim().toLowerCase()
+
       const { error: signInError } =
         await supabase.auth.signInWithPassword({
-          email: email.trim().toLowerCase(),
+          email: normalizedEmail,
           password,
         })
 
       if (signInError) {
+        if (signInError.message.toLowerCase().includes('email not confirmed')) {
+          setError('Your email has not been confirmed yet.')
+          setShowResend(true)
+          return
+        }
+
         throw signInError
       }
 
@@ -47,6 +59,46 @@ function SignInPage() {
       )
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleResendConfirmation = async () => {
+    setError('')
+    setNotice('')
+
+    const normalizedEmail = email.trim().toLowerCase()
+
+    if (!normalizedEmail) {
+      setError('Please enter your email address first.')
+      return
+    }
+
+    setResendLoading(true)
+
+    try {
+      const { error: resendError } = await supabase.auth.resend({
+        type: 'signup',
+        email: normalizedEmail,
+        options: {
+          emailRedirectTo: 'https://outfitify.vercel.app/signin',
+        },
+      })
+
+      if (resendError) {
+        throw resendError
+      }
+
+      setNotice(
+        'A new confirmation email has been sent. Please check your inbox and spam folder.'
+      )
+      setShowResend(false)
+    } catch (err) {
+      console.error('Resend confirmation error:', err)
+      setError(
+        err.message || 'Unable to resend confirmation email. Please try again later.'
+      )
+    } finally {
+      setResendLoading(false)
     }
   }
 
@@ -77,7 +129,12 @@ function SignInPage() {
                   type="email"
                   autoComplete="email"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  onChange={(event) => {
+                    setEmail(event.target.value)
+                    setShowResend(false)
+                    setError('')
+                    setNotice('')
+                  }}
                   placeholder="Enter your email address"
                   required
                 />
@@ -131,6 +188,24 @@ function SignInPage() {
                 <p className="auth-message auth-error" role="alert">
                   {error}
                 </p>
+              )}
+
+              {showResend && (
+                <button
+                  type="button"
+                  className="auth-text-button"
+                  onClick={handleResendConfirmation}
+                  disabled={resendLoading}
+                  style={{
+                    marginTop: '8px',
+                    marginBottom: '12px',
+                    fontWeight: 600,
+                  }}
+                >
+                  {resendLoading
+                    ? 'Sending confirmation email...'
+                    : 'Resend Confirmation Email'}
+                </button>
               )}
 
               {notice && (
