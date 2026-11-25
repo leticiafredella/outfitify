@@ -54,6 +54,7 @@ function SignUpPage() {
         email: normalizedEmail,
         password,
         options: {
+          emailRedirectTo: 'https://outfitify.vercel.app/signin',
           data: {
             full_name: fullName.trim(),
           },
