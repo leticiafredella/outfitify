@@ -1,0 +1,98 @@
+/* ========================================
+   PLANNER CALENDAR - FULLCALENDAR
+======================================== */
+
+.planner-calendar-wrap .fc {
+  font-family: inherit;
+
+  --fc-border-color: #e9e2f1;
+  --fc-today-bg-color: #fff9e9;
+  --fc-page-bg-color: #fff;
+}
+
+/* ========================================
+   CALENDAR GRID
+======================================== */
+
+.planner-calendar-wrap .fc .fc-scrollgrid {
+  border: 0;
+}
+
+.planner-calendar-wrap .fc .fc-daygrid-day {
+  background: #fff;
+}
+
+.planner-calendar-wrap .fc .fc-daygrid-day-frame {
+  min-height: 91px;
+}
+
+/* ========================================
+   CALENDAR HEADER
+======================================== */
+
+.planner-calendar-wrap .fc .fc-col-header-cell {
+  background: #fbf9fd;
+  padding: 8px 0;
+}
+
+.planner-calendar-wrap .fc .fc-col-header-cell-cushion {
+  color: #51478f;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ========================================
+   DAY NUMBERS
+======================================== */
+
+.planner-calendar-wrap .fc .fc-daygrid-day-number {
+  padding: 7px 9px;
+  color: #302b50;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.planner-calendar-wrap .fc .fc-day-other .fc-daygrid-day-number {
+  color: #aaa2b5;
+}
+
+/* ========================================
+   CALENDAR EVENTS
+======================================== */
+
+.planner-calendar-wrap .fc .fc-daygrid-event {
+  margin: 3px 5px;
+  border: 0;
+  border-radius: 12px;
+  white-space: normal;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    #f7f1df,
+    #f1edfb
+  ) !important;
+  color: #28233f !important;
+  cursor: pointer;
+}
+
+.planner-calendar-wrap .fc .fc-daygrid-event:hover {
+  filter: brightness(0.98);
+}
+
+/* ========================================
+   MORE EVENTS LINK
+======================================== */
+
+.planner-calendar-wrap .fc .fc-daygrid-more-link {
+  color: #9c750c;
+  font-size: 10px;
+}
+
+/* ========================================
+   TODAY HIGHLIGHT
+======================================== */
+
+.planner-calendar-wrap .fc .fc-day-today {
+  background: #fffaf0 !important;
+}

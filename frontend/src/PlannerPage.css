@@ -1,0 +1,405 @@
+/* ========================================
+   PLANNER PAGE
+======================================== */
+
+.planner-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fcfbf9;
+  color: #242424;
+}
+
+.planner-main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #fcfbf9;
+  min-height: 680px;
+}
+
+.planner-container {
+  width: min(calc(100% - 8%), 1450px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding: 30px 0 48px;
+}
+
+/* ========================================
+   BACKGROUND DECORATIONS
+======================================== */
+
+.planner-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #f8efd9;
+  opacity: 0.55;
+}
+
+.planner-decoration-one {
+  width: 480px;
+  height: 480px;
+  right: -80px;
+  top: -250px;
+}
+
+.planner-decoration-two {
+  width: 300px;
+  height: 300px;
+  right: -55px;
+  top: 55px;
+  opacity: 0.7;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.planner-heading h1 {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 0;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.planner-heading h1 span {
+  color: #b78300;
+}
+
+.planner-heading p {
+  font-size: 16px;
+  color: #655e5b;
+  margin: 28px 0 0;
+}
+
+.planner-spark {
+  color: #d49a00;
+  vertical-align: top;
+  margin-left: 8px;
+  transform: rotate(-15deg);
+}
+
+/* ========================================
+   PLANNER TOOLBAR
+======================================== */
+
+.planner-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 22px;
+  margin: -36px 0 32px;
+}
+
+/* Month Navigation */
+
+.planner-month-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 145px;
+  height: 36px;
+  padding: 0 8px;
+  background: #fff;
+  border: 1px solid #e5dfd6;
+  border-radius: 9px;
+  box-shadow: 0 2px 4px #00000018;
+  font-size: 12px;
+}
+
+.planner-month-control button {
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  cursor: pointer;
+  color: #292929;
+}
+
+/* Add Plan Button */
+
+.planner-add-button {
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #c49a2d;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #0002;
+}
+
+/* ========================================
+   CALENDAR WRAPPER
+======================================== */
+
+.planner-calendar-wrap {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e8e1f0;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px #00000008;
+}
+
+/* Calendar Hint */
+
+.planner-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #817b83;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+/* ========================================
+   CALENDAR EVENT CONTENT
+======================================== */
+
+.planner-event-content {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 5px;
+}
+
+.planner-event-thumb {
+  font-size: 17px;
+}
+
+.planner-event-name {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* Event Image */
+
+.planner-event-image {
+  width: 32px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+}
+
+/* Multiple Event Images */
+
+.planner-event-images {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.planner-event-images .planner-event-image {
+  width: 27px;
+  height: 25px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #fff;
+  margin-right: -5px;
+  border: 1px solid #fff;
+}
+
+/* ========================================
+   PLANNER MODAL
+======================================== */
+
+/* Modal Backdrop */
+
+.planner-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #211b1780;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+/* Modal Container */
+
+.planner-modal {
+  width: min(100%, 440px);
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px #0003;
+  display: grid;
+  gap: 18px;
+}
+
+/* Modal Heading */
+
+.planner-modal-heading,
+.planner-modal-heading > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planner-modal-heading > div {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.planner-modal-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.planner-modal-heading > button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Modal Icon */
+
+.planner-modal-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f2e7c8;
+  color: #a77900;
+  display: grid;
+  place-items: center;
+}
+
+/* Modal Form */
+
+.planner-modal label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #393434;
+}
+
+.planner-modal input,
+.planner-modal select {
+  height: 42px;
+  border: 1px solid #ded8d1;
+  border-radius: 8px;
+  padding: 0 11px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  color: #292929;
+}
+
+/* Modal Actions */
+
+.planner-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.planner-modal-actions button {
+  height: 40px;
+  padding: 0 19px;
+  border-radius: 8px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Cancel Button */
+
+.planner-cancel {
+  background: #fff;
+  border: 1px solid #c49a2d;
+  color: #a77d19;
+}
+
+/* Save Button */
+
+.planner-save {
+  background: #c49a2d;
+  border: 1px solid #c49a2d;
+  color: #fff;
+}
+
+/* Delete Button */
+
+.planner-delete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #d66b61;
+  color: #b94d45;
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  /* Main Container */
+
+  .planner-container {
+    width: calc(100% - 28px);
+    padding-top: 25px;
+  }
+
+  /* Heading */
+
+  .planner-heading h1 {
+    font-size: 32px;
+  }
+
+  .planner-heading p {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  /* Toolbar */
+
+  .planner-toolbar {
+    margin: 22px 0;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .planner-month-control {
+    min-width: 135px;
+  }
+
+  /* Calendar */
+
+  .planner-calendar-wrap .fc .fc-daygrid-day-number {
+    font-size: 11px;
+  }
+
+  .planner-calendar-wrap .fc .fc-daygrid-day-frame {
+    min-height: 78px;
+  }
+
+  .planner-calendar-wrap .fc .fc-col-header-cell-cushion {
+    font-size: 10px;
+  }
+
+  /* Calendar Events */
+
+  .planner-event-name {
+    font-size: 9px;
+  }
+}

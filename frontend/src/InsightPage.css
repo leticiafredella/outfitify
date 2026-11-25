@@ -1,0 +1,697 @@
+/* ========================================
+   INSIGHT PAGE
+======================================== */
+
+.insight-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fcfbf9;
+  color: #242424;
+}
+
+.insight-main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #fcfbf9;
+  min-height: 630px;
+}
+
+.insight-container {
+  width: min(calc(100% - 8%), 1450px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding: 34px 0 48px;
+}
+
+/* ========================================
+   BACKGROUND DECORATIONS
+======================================== */
+
+.insight-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #f8efd9;
+  opacity: 0.55;
+}
+
+.insight-decoration-one {
+  width: 480px;
+  height: 480px;
+  right: -80px;
+  top: -250px;
+}
+
+.insight-decoration-two {
+  width: 300px;
+  height: 300px;
+  right: -55px;
+  top: 55px;
+  opacity: 0.7;
+}
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.insight-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.insight-heading h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin: 0;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.insight-heading h1 span {
+  color: #b78300;
+}
+
+.insight-heading h1 svg {
+  color: #d49a00;
+  transform: rotate(-15deg);
+  margin-left: 3px;
+}
+
+.insight-heading p {
+  font-size: 16px;
+  color: #655e5b;
+  margin: 8px 0 0;
+}
+
+/* ========================================
+   DATE RANGE FILTER
+======================================== */
+
+.insight-range {
+  height: 34px;
+  min-width: 148px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: #fff;
+  border: 1px solid #e6dfd5;
+  border-radius: 9px;
+  box-shadow: 0 2px 4px #00000012;
+  color: #9a741d;
+}
+
+.insight-range select {
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #49423d;
+  font: inherit;
+  font-size: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.insight-range > svg:last-child {
+  color: #4b4540;
+  pointer-events: none;
+}
+
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.insight-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 28px;
+}
+
+.insight-stat-card {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #eee9ef;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px #00000005;
+  min-width: 0;
+}
+
+/* Statistics Icon */
+
+.insight-stat-icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 50%;
+  background: #f1e6c8;
+  color: #9a710d;
+  display: grid;
+  place-items: center;
+}
+
+.insight-stat-icon svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.5;
+}
+
+/* Statistics Text */
+
+.insight-stat-card small {
+  display: block;
+  color: #77739a;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.insight-stat-card strong {
+  display: block;
+  color: #242344;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.insight-stat-card .insight-stat-name {
+  font-size: 16px;
+}
+
+/* ========================================
+   INSIGHT CHART PANELS
+======================================== */
+
+.insight-panels {
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  gap: 16px;
+}
+
+.insight-panel {
+  min-width: 0;
+  min-height: 285px;
+  padding: 13px 13px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e9e3ee;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px #00000005;
+}
+
+/* Panel Heading */
+
+.insight-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.insight-panel-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.insight-panel-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e6c8;
+  color: #9b7418;
+}
+
+.insight-panel-heading h2 {
+  font-size: 17px;
+  color: #252342;
+  margin: 0;
+  font-weight: 750;
+}
+
+.insight-panel-heading > a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #a76e20;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* ========================================
+   BAR CHART
+======================================== */
+
+.insight-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 3px;
+  margin-top: 8px;
+}
+
+.insight-bar-row {
+  display: grid;
+  grid-template-columns: 105px minmax(30px, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+/* Bar Labels */
+
+.insight-bar-label {
+  font-size: 12px;
+  color: #252342;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bar Track */
+
+.insight-bar-track {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  background: #f7f4ee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.insight-bar-track span {
+  height: 100%;
+  display: block;
+  border-radius: 8px;
+  transition: width 0.25s ease;
+}
+
+/* Bar Value */
+
+.insight-bar-row > strong {
+  font-size: 12px;
+  color: #252342;
+}
+
+/* Chart Note */
+
+.insight-chart-note {
+  font-size: 10px;
+  color: #9b9693;
+  margin: 16px 2px 0;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.insight-empty {
+  min-height: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 22px;
+}
+
+.insight-empty > span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f5ecd8;
+  color: #a47b1d;
+  margin-bottom: 8px;
+}
+
+.insight-empty strong {
+  font-size: 14px;
+  color: #292644;
+}
+
+.insight-empty p {
+  max-width: 310px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #817b78;
+  margin: 5px 0 10px;
+}
+
+.insight-empty a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a77b1b;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ========================================
+   DONUT CHART
+======================================== */
+
+.insight-donut-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 24px;
+  min-height: 190px;
+  padding: 2px 10px;
+}
+
+/* Donut Circle */
+
+.insight-donut {
+  width: 174px;
+  height: 174px;
+  flex: 0 0 174px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.insight-donut::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff80;
+}
+
+/* Donut Center */
+
+.insight-donut-hole {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px #f4f0e9;
+  z-index: 1;
+}
+
+.insight-donut-hole strong {
+  font-size: 27px;
+  color: #252342;
+  line-height: 1.1;
+}
+
+.insight-donut-hole span {
+  font-size: 11px;
+  color: #8a8581;
+}
+
+/* ========================================
+   DONUT CHART LEGEND
+======================================== */
+
+.insight-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 150px;
+  max-width: 210px;
+  flex: 1;
+}
+
+.insight-legend-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 45px;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  color: #34314c;
+}
+
+/* Legend Color Indicator */
+
+.insight-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Legend Value */
+
+.insight-legend-row strong {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  color: #34314c;
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  /* Statistics */
+
+  .insight-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Chart Panels */
+
+  .insight-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-panel {
+    min-height: 270px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* Main Container */
+
+  .insight-container {
+    width: calc(100% - 32px);
+    padding: 26px 0 36px;
+  }
+
+  /* Page Heading */
+
+  .insight-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .insight-heading h1 {
+    font-size: 30px;
+  }
+
+  .insight-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Date Range */
+
+  .insight-range {
+    align-self: flex-end;
+  }
+
+  /* Statistics Cards */
+
+  .insight-stats {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .insight-stat-card {
+    min-height: 72px;
+    padding: 9px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .insight-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .insight-stat-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .insight-stat-card small {
+    font-size: 10px;
+  }
+
+  .insight-stat-card strong {
+    font-size: 18px;
+  }
+
+  .insight-stat-card .insight-stat-name {
+    font-size: 13px;
+  }
+
+  /* Chart Panels */
+
+  .insight-panel {
+    padding: 12px;
+    min-height: 250px;
+  }
+
+  .insight-panel-heading h2 {
+    font-size: 15px;
+  }
+
+  /* Donut Chart */
+
+  .insight-donut-layout {
+    gap: 12px;
+    padding: 4px 0;
+    justify-content: space-between;
+  }
+
+  .insight-donut {
+    width: 140px;
+    height: 140px;
+    flex-basis: 140px;
+  }
+
+  .insight-donut-hole {
+    width: 94px;
+    height: 94px;
+  }
+
+  /* Donut Legend */
+
+  .insight-legend {
+    min-width: 115px;
+    gap: 11px;
+  }
+
+  .insight-legend-row {
+    grid-template-columns: 10px minmax(0, 1fr) 38px;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .insight-legend-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Bar Chart */
+
+  .insight-bar-row {
+    grid-template-columns: 82px minmax(30px, 1fr) 28px;
+    gap: 7px;
+  }
+
+  .insight-bar-label,
+  .insight-bar-row > strong {
+    font-size: 10px;
+  }
+
+  .insight-bar-track {
+    height: 22px;
+  }
+}
+
+
+/* ========================================
+   ITEMS USAGE VIEW ALL BUTTON
+======================================== */
+
+.insight-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #967018;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.insight-view-all:hover {
+  color: #6f5010;
+}
+
+.insight-view-all svg {
+  transition: transform 0.2s ease;
+}
+
+.insight-view-all .rotate-arrow {
+  transform: rotate(180deg);
+}
+
+
+/* ========================================
+   ITEMS USAGE SCROLL
+======================================== */
+
+.insight-bars-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+  margin-top: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5ad7b #f5f1e8;
+}
+
+.insight-bars-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.insight-bars-scroll::-webkit-scrollbar-track {
+  background: #f5f1e8;
+  border-radius: 10px;
+}
+
+.insight-bars-scroll::-webkit-scrollbar-thumb {
+  background: #c5ad7b;
+  border-radius: 10px;
+}
+
+.insight-bars-scroll::-webkit-scrollbar-thumb:hover {
+  background: #967018;
+}
+
+.insight-bars-scroll .insight-bars {
+  padding-bottom: 5px;
+}
