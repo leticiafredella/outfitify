@@ -1146,3 +1146,57 @@
     max-width: 210px;
   }
 }
+
+
+/* =========================================
+   FIX MOBILE NAVBAR - HOMEPAGE
+========================================= */
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 58px;
+    padding: 0 12px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .navbar .brand {
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  .navbar .brand img {
+    width: 60px;
+  }
+
+  .navbar .nav-links {
+    position: static;
+    left: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1.8vw, 12px);
+    margin: 0 auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .navbar .nav-links a {
+    font-size: clamp(7px, 2.5vw, 10px);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .navbar .profile-button {
+    width: 24px;
+    height: 28px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .navbar .profile-button img {
+    width: 22px;
+    height: 22px;
+  }
+}

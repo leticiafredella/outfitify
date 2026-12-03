@@ -1721,3 +1721,56 @@
   }
 }
 
+
+/* =========================================
+   FIX MOBILE NAVBAR - WARDROBE
+========================================= */
+
+@media (max-width: 700px) {
+  .wardrobe-page .wardrobe-navbar {
+    height: 58px;
+    padding: 0 12px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .wardrobe-page .wardrobe-navbar .brand {
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  .wardrobe-page .wardrobe-navbar .brand img {
+    width: 60px;
+  }
+
+  .wardrobe-page .wardrobe-navbar .nav-links {
+    position: static;
+    left: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1.8vw, 12px);
+    margin: 0 auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wardrobe-page .wardrobe-navbar .nav-links a {
+    font-size: clamp(7px, 2.5vw, 10px);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .wardrobe-page .wardrobe-navbar .profile-button {
+    width: 24px;
+    height: 28px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .wardrobe-page .wardrobe-navbar .profile-button img {
+    width: 22px;
+    height: 22px;
+  }
+}
